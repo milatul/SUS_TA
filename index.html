@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Beranda - Desa Wonokromo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--hijau-tua:#1b5e20;--hijau:#2e7d32;--hijau-muda:#43a047;--emas:#f9a825;--emas-muda:#fdd835;--abu-terang:#f5f7f0;}
+    *{font-family:'Plus Jakarta Sans',sans-serif;}
+    body{background:var(--abu-terang);}
+    .navbar-desa{background:linear-gradient(135deg,#1b5e20 0%,#2e7d32 100%);box-shadow:0 2px 20px rgba(0,0,0,.25);padding:.75rem 0;}
+    .navbar-desa .navbar-brand{font-weight:800;font-size:1.1rem;color:#fff!important;display:flex;align-items:center;gap:.5rem;}
+    .navbar-desa .nav-link{color:rgba(255,255,255,.88)!important;font-weight:600;font-size:.92rem;padding:.5rem .8rem!important;border-radius:8px;transition:all .2s;}
+    .navbar-desa .nav-link:hover,.navbar-desa .nav-link.active{color:#fff!important;background:rgba(255,255,255,.15);}
+    .navbar-desa .dropdown-menu{border:none;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.15);}
+    .navbar-desa .dropdown-item{font-weight:600;font-size:.9rem;}
+    .navbar-desa .dropdown-item:hover{background:#f5f7f0;color:#1b5e20;}
+    .btn-masuk-nav{background:#f9a825!important;color:#1b5e20!important;font-weight:700!important;border-radius:20px!important;padding:.35rem 1.1rem!important;border:none;}
+    .navbar-toggler{border-color:rgba(255,255,255,.4);}
+    .navbar-toggler-icon{filter:invert(1);}
+    .card{border:none;border-radius:14px;box-shadow:0 2px 15px rgba(0,0,0,.07);}
+    .card-hover{transition:transform .25s,box-shadow .25s;}
+    .card-hover:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.12);}
+    .btn-hijau{background:#2e7d32;color:#fff;border:none;font-weight:600;}
+    .btn-hijau:hover{background:#1b5e20;color:#fff;}
+    .section-title{font-weight:800;color:#1b5e20;position:relative;padding-bottom:.6rem;}
+    .section-title::after{content:'';position:absolute;bottom:0;left:0;width:50px;height:3px;background:#f9a825;border-radius:2px;}
+    .fw-600{font-weight:600!important;}.fw-700{font-weight:700!important;}.fw-800{font-weight:800!important;}
+    .footer-desa{background:linear-gradient(135deg,#1b5e20,#0d3b11);color:rgba(255,255,255,.85);padding:2.5rem 0 1rem;margin-top:3rem;}
+    .footer-desa h6{color:#f9a825;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.8rem;}
+    .footer-desa a{color:rgba(255,255,255,.7);text-decoration:none;font-size:.9rem;}
+    .footer-desa a:hover{color:#f9a825;}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:1.5rem;padding-top:1rem;font-size:.82rem;color:rgba(255,255,255,.5);}
+
+    /* HERO */
+    .hero-section{min-height:92vh;display:flex;align-items:center;position:relative;overflow:hidden;}
+    .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 40%;background-repeat:no-repeat;transform:scale(1.05);animation:bgZoom 20s ease-in-out infinite alternate;}
+    @keyframes bgZoom{0%{transform:scale(1.05);}100%{transform:scale(1.15);}}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,59,17,0.82) 0%,rgba(27,94,32,0.75) 40%,rgba(46,125,50,0.65) 70%,rgba(56,142,60,0.55) 100%);}
+    .hero-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+    .particle{position:absolute;width:6px;height:6px;background:rgba(253,216,53,0.3);border-radius:50%;animation:floatParticle linear infinite;}
+    .particle:nth-child(1){left:10%;animation-duration:12s;animation-delay:0s;width:4px;height:4px;}
+    .particle:nth-child(2){left:25%;animation-duration:16s;animation-delay:2s;}
+    .particle:nth-child(3){left:40%;animation-duration:14s;animation-delay:4s;width:3px;height:3px;}
+    .particle:nth-child(4){left:60%;animation-duration:18s;animation-delay:1s;width:5px;height:5px;}
+    .particle:nth-child(5){left:75%;animation-duration:13s;animation-delay:3s;width:4px;height:4px;}
+    .particle:nth-child(6){left:88%;animation-duration:15s;animation-delay:5s;width:7px;height:7px;}
+    @keyframes floatParticle{0%{transform:translateY(100vh) rotate(0deg);opacity:0;}10%{opacity:1;}90%{opacity:.8;}100%{transform:translateY(-100px) rotate(720deg);opacity:0;}}
+    .hero-circle-1{position:absolute;top:-80px;right:-80px;width:350px;height:350px;background:rgba(255,255,255,.05);border-radius:50%;animation:pulseSlow 6s ease-in-out infinite;}
+    .hero-circle-2{position:absolute;bottom:-100px;left:-60px;width:280px;height:280px;background:rgba(249,168,37,.08);border-radius:50%;animation:pulseSlow 8s ease-in-out infinite reverse;}
+    @keyframes pulseSlow{0%,100%{transform:scale(1);opacity:.6;}50%{transform:scale(1.1);opacity:1;}}
+    .live-dot{width:8px;height:8px;background:#76ff03;border-radius:50%;animation:blink 2s ease-in-out infinite;box-shadow:0 0 0 0 rgba(118,255,3,0.6);}
+    @keyframes blink{0%,100%{box-shadow:0 0 0 0 rgba(118,255,3,0.6);}50%{box-shadow:0 0 0 8px rgba(118,255,3,0);}}
+    .stat-card{background:rgba(255,255,255,.1);border-radius:14px;padding:1.2rem;transition:all .3s ease;border:1px solid rgba(255,255,255,0.1);}
+    .stat-card:hover{background:rgba(255,255,255,.18);transform:translateY(-3px);border-color:rgba(253,216,53,0.3);}
+    .stat-number{font-size:2rem;font-weight:800;color:#fdd835;display:block;}
+    .layanan-card{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease;}
+    .layanan-card.visible{opacity:1;transform:translateY(0);}
+    .berita-card{opacity:0;transform:translateY(30px);transition:opacity .5s ease,transform .5s ease;}
+    .berita-card.visible{opacity:1;transform:translateY(0);}
+    .section-title-animated{opacity:0;transform:translateX(-20px);transition:opacity .6s ease,transform .6s ease;}
+    .section-title-animated.visible{opacity:1;transform:translateX(0);}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-desa sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <div style="width:42px;height:42px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+        <i class="bi bi-house-heart-fill" style="font-size:1.2rem;color:#fdd835"></i>
+      </div>
+      <div>
+        <div style="font-size:.75rem;font-weight:500;opacity:.8;line-height:1">Desa Wonokromo</div>
+        <div style="font-size:.85rem;line-height:1.2">Kec. Tikung, Kab. Lamongan</div>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html"><i class="bi bi-house me-1"></i>Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="#berita"><i class="bi bi-newspaper me-1"></i>Berita</a></li>
+        <li class="nav-item"><a class="nav-link" href="profil.html"><i class="bi bi-info-circle me-1"></i>Profil Desa</a></li>
+        <li class="nav-item"><a class="nav-link" href="perangkat.html"><i class="bi bi-people me-1"></i>Perangkat</a></li>
+        <li class="nav-item"><a class="nav-link" href="apbdesa.html"><i class="bi bi-bar-chart-line me-1"></i>APBDesa</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-diagram-3 me-1"></i>Lembaga</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="lembaga.html?lembaga=BPD"><i class="bi bi-building me-2 text-success"></i>BPD</a></li>
+            <li><a class="dropdown-item" href="lembaga.html?lembaga=LPM"><i class="bi bi-people-fill me-2 text-success"></i>LPM</a></li>
+            <li><a class="dropdown-item" href="lembaga.html?lembaga=BUMDES"><i class="bi bi-shop me-2 text-success"></i>BUMDes</a></li>
+            <li><a class="dropdown-item" href="lembaga.html?lembaga=PKK"><i class="bi bi-heart me-2 text-success"></i>PKK</a></li>
+            <li><a class="dropdown-item" href="lembaga.html?lembaga=KT"><i class="bi bi-stars me-2 text-success"></i>Karang Taruna</a></li>
+          </ul>
+        </li>
+      </ul>
+      <a href="masuk.html" class="btn btn-masuk-nav ms-2"><i class="bi bi-box-arrow-in-right me-1"></i>Masuk</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1610194353004-77eef4093e0c?w=1600&q=80');"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-particles">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+  </div>
+  <div class="hero-circle-1"></div>
+  <div class="hero-circle-2"></div>
+
+  <div class="container py-5" style="position:relative;z-index:2;">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <div class="d-inline-flex align-items-center gap-2 px-3 py-2 mb-4"
+             style="background:rgba(255,255,255,.12);border-radius:30px;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.15);">
+          <span class="live-dot"></span>
+          <span style="color:rgba(255,255,255,.9);font-size:.85rem;font-weight:600;">Website Resmi Desa</span>
+        </div>
+        <h1 style="font-size:clamp(2rem,5vw,3.2rem);font-weight:800;color:#fff;line-height:1.2;margin-bottom:1.2rem;">
+          <span style="display:block;">Selamat Datang di</span>
+          <span style="color:#fdd835;">Desa Wonokromo</span>
+        </h1>
+        <p style="font-size:1.1rem;color:rgba(255,255,255,.85);line-height:1.8;margin-bottom:.5rem;">
+          <i class="bi bi-geo-alt-fill me-1" style="color:#fdd835;"></i>Kecamatan Tikung, Kabupaten Lamongan<br>
+          <span style="margin-left:1.35rem;">Provinsi Jawa Timur</span>
+        </p>
+        <p style="color:rgba(255,255,255,.75);font-size:.95rem;margin-bottom:2rem;line-height:1.7;">
+          Portal resmi informasi dan pelayanan surat pemerintahan Desa Wonokromo untuk seluruh warga dan masyarakat.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#berita" class="btn btn-warning btn-lg px-4 fw-700" style="border-radius:12px;font-weight:700;box-shadow:0 4px 20px rgba(249,168,37,0.4);">
+            <i class="bi bi-newspaper me-2"></i>Baca Berita
+          </a>
+          <a href="masuk.html" class="btn btn-outline-light btn-lg px-4" style="border-radius:12px;font-weight:600;backdrop-filter:blur(8px);">
+            <i class="bi bi-file-earmark-text me-2"></i>Ajukan Surat
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block">
+        <div style="background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border-radius:20px;padding:1.5rem;border:1px solid rgba(255,255,255,.15);">
+          <div class="row g-3 text-center">
+            <div class="col-6"><div class="stat-card"><span class="stat-number">2.4K</span><div style="color:rgba(255,255,255,.8);font-size:.85rem;font-weight:600;">Jumlah Penduduk</div></div></div>
+            <div class="col-6"><div class="stat-card"><span class="stat-number">15</span><div style="color:rgba(255,255,255,.8);font-size:.85rem;font-weight:600;">Perangkat Desa</div></div></div>
+            <div class="col-6"><div class="stat-card"><span class="stat-number">5</span><div style="color:rgba(255,255,255,.8);font-size:.85rem;font-weight:600;">Lembaga Desa</div></div></div>
+            <div class="col-6"><div class="stat-card"><span class="stat-number">8</span><div style="color:rgba(255,255,255,.8);font-size:.85rem;font-weight:600;">Dusun</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:20px;right:20px;background:rgba(0,0,0,0.4);backdrop-filter:blur(8px);color:rgba(255,255,255,0.7);font-size:.72rem;padding:4px 10px;border-radius:20px;">
+    <i class="bi bi-camera me-1"></i>Balai Desa Wonokromo
+  </div>
+</section>
+
+<!-- LAYANAN CEPAT -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-3 justify-content-center">
+      <div class="col-6 col-md-3 layanan-card">
+        <a href="#berita" class="text-decoration-none">
+          <div class="card card-hover text-center p-3">
+            <div style="width:56px;height:56px;background:#e8f5e9;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;">
+              <i class="bi bi-newspaper" style="font-size:1.6rem;color:#2e7d32;"></i>
+            </div>
+            <div style="font-weight:700;color:#1b5e20;font-size:.95rem;">Berita Desa</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-3 layanan-card">
+        <a href="profil.html" class="text-decoration-none">
+          <div class="card card-hover text-center p-3">
+            <div style="width:56px;height:56px;background:#fff3e0;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;">
+              <i class="bi bi-info-circle" style="font-size:1.6rem;color:#e65100;"></i>
+            </div>
+            <div style="font-weight:700;color:#1b5e20;font-size:.95rem;">Profil Desa</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-3 layanan-card">
+        <a href="perangkat.html" class="text-decoration-none">
+          <div class="card card-hover text-center p-3">
+            <div style="width:56px;height:56px;background:#e3f2fd;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;">
+              <i class="bi bi-people" style="font-size:1.6rem;color:#1565c0;"></i>
+            </div>
+            <div style="font-weight:700;color:#1b5e20;font-size:.95rem;">Perangkat Desa</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-3 layanan-card">
+        <a href="masuk.html" class="text-decoration-none">
+          <div class="card card-hover text-center p-3">
+            <div style="width:56px;height:56px;background:#fce4ec;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;">
+              <i class="bi bi-file-earmark-text" style="font-size:1.6rem;color:#c62828;"></i>
+            </div>
+            <div style="font-weight:700;color:#1b5e20;font-size:.95rem;">Pengajuan Surat</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BERITA TERBARU -->
+<section class="py-4 pb-5" id="berita">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <h2 class="section-title section-title-animated mb-0">Berita Terbaru</h2>
+      <a href="#berita" class="btn btn-outline-success btn-sm fw-600">Lihat Semua <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 berita-card">
+        <div class="card card-hover h-100">
+          <div style="height:180px;background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border-radius:14px 14px 0 0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1588880331179-bc9b93a8cb5e?w=400&q=80" style="width:100%;height:100%;object-fit:cover;" alt="Gotong Royong">
+          </div>
+          <div class="card-body">
+            <p class="text-muted mb-2" style="font-size:.78rem;"><i class="bi bi-calendar3 me-1"></i>15 Mei 2026</p>
+            <h6 class="card-title fw-700" style="color:#1b5e20;">Gotong Royong Bersih Desa Sambut Lebaran</h6>
+            <p class="card-text text-muted" style="font-size:.88rem;">Warga Desa Wonokromo antusias mengikuti kegiatan gotong royong membersihkan lingkungan desa menyambut Idul Fitri 1447 H.</p>
+            <a href="#" class="btn btn-sm btn-hijau mt-auto">Baca Selengkapnya</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 berita-card">
+        <div class="card card-hover h-100">
+          <div style="height:180px;background:linear-gradient(135deg,#e3f2fd,#bbdefb);border-radius:14px 14px 0 0;overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=400&q=80" style="width:100%;height:100%;object-fit:cover;" alt="Posyandu">
+          </div>
+          <div class="card-body">
+            <p class="text-muted mb-2" style="font-size:.78rem;"><i class="bi bi-calendar3 me-1"></i>08 Mei 2026</p>
+            <h6 class="card-title fw-700" style="color:#1b5e20;">Posyandu Balita Bulan Mei Berjalan Lancar</h6>
+            <p class="card-text text-muted" style="font-size:.88rem;">Kegiatan Posyandu rutin bulan Mei 2026 dihadiri 87 balita dengan pemberian vitamin A dan imunisasi lanjutan.</p>
+            <a href="#" class="btn btn-sm btn-hijau mt-auto">Baca Selengkapnya</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 berita-card">
+        <div class="card card-hover h-100">
+          <div style="height:180px;background:linear-gradient(135deg,#fff8e1,#ffe082);border-radius:14px 14px 0 0;overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1576267423445-b2e0074d68a4?w=400&q=80" style="width:100%;height:100%;object-fit:cover;" alt="Dana Desa">
+          </div>
+          <div class="card-body">
+            <p class="text-muted mb-2" style="font-size:.78rem;"><i class="bi bi-calendar3 me-1"></i>02 Mei 2026</p>
+            <h6 class="card-title fw-700" style="color:#1b5e20;">Realisasi Dana Desa Triwulan I Capai 95%</h6>
+            <p class="card-text text-muted" style="font-size:.88rem;">Pemerintah Desa Wonokromo berhasil merealisasikan 95% Dana Desa Triwulan I untuk pembangunan infrastruktur jalan dusun.</p>
+            <a href="#" class="btn btn-sm btn-hijau mt-auto">Baca Selengkapnya</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APBDesa -->
+<section class="py-4 pb-5" id="apbdesa" style="background:#fff;">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <h2 class="section-title section-title-animated mb-0">Infografik APBDesa</h2>
+      <a href="#" class="btn btn-outline-success btn-sm fw-600">Lihat Semua <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 berita-card">
+        <div class="card card-hover h-100">
+          <div style="height:180px;background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border-radius:14px 14px 0 0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;">
+            <i class="bi bi-bar-chart-line" style="font-size:3rem;color:#66bb6a;"></i>
+            <span style="font-size:.85rem;font-weight:700;color:#2e7d32;">TA 2026</span>
+          </div>
+          <div class="card-body">
+            <span class="badge mb-2" style="background:#f9a825;color:#1b5e20;font-size:.75rem;padding:.3rem .7rem;">TA 2026</span>
+            <h6 class="card-title fw-700" style="color:#1b5e20;">APBDesa Wonokromo Tahun 2026</h6>
+            <p class="card-text text-muted" style="font-size:.88rem;">Anggaran Pendapatan dan Belanja Desa Wonokromo TA 2026 senilai Rp 1,4 Miliar untuk pembangunan dan pemberdayaan masyarakat.</p>
+            <a href="#" class="btn btn-sm btn-hijau mt-auto">Lihat Detail</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 berita-card">
+        <div class="card card-hover h-100">
+          <div style="height:180px;background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border-radius:14px 14px 0 0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;">
+            <i class="bi bi-pie-chart" style="font-size:3rem;color:#66bb6a;"></i>
+            <span style="font-size:.85rem;font-weight:700;color:#2e7d32;">TA 2025</span>
+          </div>
+          <div class="card-body">
+            <span class="badge mb-2" style="background:#f9a825;color:#1b5e20;font-size:.75rem;padding:.3rem .7rem;">TA 2025</span>
+            <h6 class="card-title fw-700" style="color:#1b5e20;">Realisasi APBDesa 2025</h6>
+            <p class="card-text text-muted" style="font-size:.88rem;">Laporan realisasi APBDesa Wonokromo Tahun Anggaran 2025 dengan total realisasi belanja sebesar 98,7%.</p>
+            <a href="#" class="btn btn-sm btn-hijau mt-auto">Lihat Detail</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 berita-card">
+        <div class="card card-hover h-100">
+          <div style="height:180px;background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border-radius:14px 14px 0 0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;">
+            <i class="bi bi-graph-up" style="font-size:3rem;color:#66bb6a;"></i>
+            <span style="font-size:.85rem;font-weight:700;color:#2e7d32;">TA 2024</span>
+          </div>
+          <div class="card-body">
+            <span class="badge mb-2" style="background:#f9a825;color:#1b5e20;font-size:.75rem;padding:.3rem .7rem;">TA 2024</span>
+            <h6 class="card-title fw-700" style="color:#1b5e20;">APBDesa Wonokromo 2024</h6>
+            <p class="card-text text-muted" style="font-size:.88rem;">Infografik lengkap APBDesa Tahun 2024 mencakup sumber pendapatan, alokasi belanja, dan pembiayaan desa.</p>
+            <a href="#" class="btn btn-sm btn-hijau mt-auto">Lihat Detail</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-desa">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h6><i class="bi bi-house-heart me-2"></i>Desa Wonokromo</h6>
+        <p style="font-size:.9rem;line-height:1.7">Desa Wonokromo, Kecamatan Tikung,<br>Kabupaten Lamongan, Jawa Timur<br>Kode Pos: 62284</p>
+      </div>
+      <div class="col-md-4">
+        <h6><i class="bi bi-telephone me-2"></i>Kontak Kami</h6>
+        <ul class="list-unstyled" style="font-size:.9rem">
+          <li class="mb-1"><i class="bi bi-telephone-fill me-2 text-warning"></i>(0322) 123456</li>
+          <li class="mb-1"><i class="bi bi-envelope-fill me-2 text-warning"></i>desawonokromo@gmail.com</li>
+          <li class="mb-1"><i class="bi bi-clock-fill me-2 text-warning"></i>Senin - Jumat, 08.00 - 15.00</li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6><i class="bi bi-link-45deg me-2"></i>Tautan Cepat</h6>
+        <ul class="list-unstyled" style="font-size:.9rem">
+          <li class="mb-1"><a href="#berita"><i class="bi bi-chevron-right me-1"></i>Berita Desa</a></li>
+          <li class="mb-1"><a href="profil.html"><i class="bi bi-chevron-right me-1"></i>Profil Desa</a></li>
+          <li class="mb-1"><a href="lembaga.html"><i class="bi bi-chevron-right me-1"></i>Lembaga Desa</a></li>
+          <li class="mb-1"><a href="masuk.html"><i class="bi bi-chevron-right me-1"></i>Pengajuan Surat</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom text-center">© 2026 Desa Wonokromo, Kecamatan Tikung, Kabupaten Lamongan. Hak cipta dilindungi.</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const delay = entry.target.dataset.delay || 0;
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.layanan-card').forEach((el, i) => { el.dataset.delay = i * 100; observer.observe(el); });
+  document.querySelectorAll('.section-title-animated').forEach(el => observer.observe(el));
+  document.querySelectorAll('.berita-card').forEach((el, i) => { el.dataset.delay = i * 120; observer.observe(el); });
+</script>
+</body>
+</html>

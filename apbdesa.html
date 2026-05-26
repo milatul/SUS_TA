@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>APBDesa - Desa Wonokromo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--hijau-tua:#1b5e20;--hijau:#2e7d32;--hijau-muda:#43a047;--emas:#f9a825;--emas-muda:#fdd835;--abu-terang:#f5f7f0;}
+    *{font-family:'Plus Jakarta Sans',sans-serif;}
+    body{background:var(--abu-terang);}
+    .navbar-desa{background:linear-gradient(135deg,#1b5e20 0%,#2e7d32 100%);box-shadow:0 2px 20px rgba(0,0,0,.25);padding:.75rem 0;}
+    .navbar-desa .navbar-brand{font-weight:800;font-size:1.1rem;color:#fff!important;display:flex;align-items:center;gap:.5rem;}
+    .navbar-desa .nav-link{color:rgba(255,255,255,.88)!important;font-weight:600;font-size:.92rem;padding:.5rem .8rem!important;border-radius:8px;transition:all .2s;}
+    .navbar-desa .nav-link:hover,.navbar-desa .nav-link.active{color:#fff!important;background:rgba(255,255,255,.15);}
+    .navbar-desa .dropdown-menu{border:none;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.15);}
+    .navbar-desa .dropdown-item{font-weight:600;font-size:.9rem;}
+    .navbar-desa .dropdown-item:hover{background:#f5f7f0;color:#1b5e20;}
+    .btn-masuk-nav{background:#f9a825!important;color:#1b5e20!important;font-weight:700!important;border-radius:20px!important;padding:.35rem 1.1rem!important;border:none;}
+    .navbar-toggler{border-color:rgba(255,255,255,.4);}
+    .navbar-toggler-icon{filter:invert(1);}
+    .card{border:none;border-radius:14px;box-shadow:0 2px 15px rgba(0,0,0,.07);}
+    .card-hover{transition:transform .25s,box-shadow .25s;}
+    .card-hover:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.12);}
+    .btn-hijau{background:#2e7d32;color:#fff;border:none;font-weight:600;}
+    .btn-hijau:hover{background:#1b5e20;color:#fff;}
+    .fw-600{font-weight:600!important;} .fw-700{font-weight:700!important;} .fw-800{font-weight:800!important;}
+    .footer-desa{background:linear-gradient(135deg,#1b5e20,#0d3b11);color:rgba(255,255,255,.85);padding:2.5rem 0 1rem;margin-top:3rem;}
+    .footer-desa h6{color:#f9a825;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.8rem;}
+    .footer-desa a{color:rgba(255,255,255,.7);text-decoration:none;font-size:.9rem;}
+    .footer-desa a:hover{color:#f9a825;}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:1.5rem;padding-top:1rem;font-size:.82rem;color:rgba(255,255,255,.5);}
+    .stat-apb{background:linear-gradient(135deg,#1b5e20,#2e7d32);color:#fff;border-radius:16px;padding:1.5rem;text-align:center;}
+    .stat-apb .angka{font-size:1.6rem;font-weight:800;color:#fdd835;}
+    .progress{border-radius:8px;height:12px;}
+    .progress-bar-hijau{background:#2e7d32;}
+    .progress-bar-emas{background:#f9a825;}
+    .progress-bar-biru{background:#1565c0;}
+    .tab-btn{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);font-weight:600;border-radius:8px;padding:.4rem 1rem;font-size:.88rem;transition:all .2s;}
+    .tab-btn:hover,.tab-btn.active{background:#f9a825;color:#1b5e20;border-color:#f9a825;}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-desa sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <div style="width:42px;height:42px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+        <i class="bi bi-house-heart-fill" style="font-size:1.2rem;color:#fdd835"></i>
+      </div>
+      <div>
+        <div style="font-size:.75rem;font-weight:500;opacity:.8;line-height:1">Desa Wonokromo</div>
+        <div style="font-size:.85rem;line-height:1.2">Kec. Tikung, Kab. Lamongan</div>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house me-1"></i>Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#berita"><i class="bi bi-newspaper me-1"></i>Berita</a></li>
+        <li class="nav-item"><a class="nav-link" href="profil.html"><i class="bi bi-info-circle me-1"></i>Profil Desa</a></li>
+        <li class="nav-item"><a class="nav-link" href="perangkat.html"><i class="bi bi-people me-1"></i>Perangkat</a></li>
+        <li class="nav-item"><a class="nav-link active" href="apbdesa.html"><i class="bi bi-bar-chart-line me-1"></i>APBDesa</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-diagram-3 me-1"></i>Lembaga</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="lembaga.html?lembaga=BPD"><i class="bi bi-building me-2 text-success"></i>BPD</a></li>
+            <li><a class="dropdown-item" href="lembaga.html?lembaga=LPM"><i class="bi bi-people-fill me-2 text-success"></i>LPM</a></li>
+            <li><a class="dropdown-item" href="lembaga.html?lembaga=BUMDES"><i class="bi bi-shop me-2 text-success"></i>BUMDes</a></li>
+            <li><a class="dropdown-item" href="lembaga.html?lembaga=PKK"><i class="bi bi-heart me-2 text-success"></i>PKK</a></li>
+            <li><a class="dropdown-item" href="lembaga.html?lembaga=KT"><i class="bi bi-stars me-2 text-success"></i>Karang Taruna</a></li>
+          </ul>
+        </li>
+      </ul>
+      <a href="masuk.html" class="btn btn-masuk-nav ms-2"><i class="bi bi-box-arrow-in-right me-1"></i>Masuk</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<div style="background:linear-gradient(135deg,#1b5e20,#2e7d32);padding:3rem 0 2rem;position:relative;overflow:hidden;">
+  <div class="container">
+    <h1 style="color:#fff;font-weight:800;font-size:2rem;"><i class="bi bi-bar-chart-line me-2" style="color:#fdd835;"></i>Infografik APBDesa</h1>
+    <p style="color:rgba(255,255,255,.75);">Transparansi Anggaran Pendapatan dan Belanja Desa Wonokromo</p>
+    <div class="d-flex gap-2 mt-3 flex-wrap">
+      <button class="tab-btn active" onclick="gantiTA(2026, this)">TA 2026</button>
+      <button class="tab-btn" onclick="gantiTA(2025, this)">TA 2025</button>
+      <button class="tab-btn" onclick="gantiTA(2024, this)">TA 2024</button>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:-1px;left:0;right:0;">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#f5f7f0"/>
+    </svg>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container py-5">
+
+  <!-- Ringkasan Anggaran -->
+  <div id="kontenAPB">
+    <div class="row g-3 mb-4" id="statsRow">
+      <div class="col-md-4">
+        <div class="stat-apb">
+          <div style="font-size:.82rem;opacity:.8;margin-bottom:.3rem;"><i class="bi bi-cash-stack me-1"></i>Total Pendapatan</div>
+          <div class="angka" id="totalPendapatan">Rp 1,24 M</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-apb" style="background:linear-gradient(135deg,#e65100,#f57c00);">
+          <div style="font-size:.82rem;opacity:.8;margin-bottom:.3rem;"><i class="bi bi-wallet2 me-1"></i>Total Belanja</div>
+          <div class="angka" id="totalBelanja">Rp 1,21 M</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-apb" style="background:linear-gradient(135deg,#1565c0,#1976d2);">
+          <div style="font-size:.82rem;opacity:.8;margin-bottom:.3rem;"><i class="bi bi-bank me-1"></i>Sisa Lebih</div>
+          <div class="angka" id="sisaLebih">Rp 30 Jt</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Sumber Pendapatan -->
+      <div class="col-lg-6">
+        <div class="card p-4 h-100">
+          <h5 style="color:#1b5e20;font-weight:800;border-bottom:3px solid #2e7d32;padding-bottom:.6rem;margin-bottom:1.2rem;">
+            <i class="bi bi-arrow-down-circle-fill me-2" style="color:#2e7d32;"></i>Sumber Pendapatan
+          </h5>
+          <div id="listPendapatan">
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="fw-600" style="font-size:.9rem;">Dana Desa (APBN)</span>
+                <span class="fw-700" style="color:#1b5e20;font-size:.9rem;">Rp 850 Jt</span>
+              </div>
+              <div class="progress"><div class="progress-bar progress-bar-hijau" style="width:68%"></div></div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="fw-600" style="font-size:.9rem;">Alokasi Dana Desa (ADD)</span>
+                <span class="fw-700" style="color:#1b5e20;font-size:.9rem;">Rp 280 Jt</span>
+              </div>
+              <div class="progress"><div class="progress-bar progress-bar-hijau" style="width:22%"></div></div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="fw-600" style="font-size:.9rem;">Bagi Hasil Pajak &amp; Retribusi</span>
+                <span class="fw-700" style="color:#1b5e20;font-size:.9rem;">Rp 65 Jt</span>
+              </div>
+              <div class="progress"><div class="progress-bar progress-bar-emas" style="width:5%"></div></div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="fw-600" style="font-size:.9rem;">Pendapatan Asli Desa</span>
+                <span class="fw-700" style="color:#1b5e20;font-size:.9rem;">Rp 45 Jt</span>
+              </div>
+              <div class="progress"><div class="progress-bar progress-bar-biru" style="width:4%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alokasi Belanja -->
+      <div class="col-lg-6">
+        <div class="card p-4 h-100">
+          <h5 style="color:#1b5e20;font-weight:800;border-bottom:3px solid #f9a825;padding-bottom:.6rem;margin-bottom:1.2rem;">
+            <i class="bi bi-arrow-up-circle-fill me-2" style="color:#f9a825;"></i>Alokasi Belanja
+          </h5>
+          <div id="listBelanja">
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="fw-600" style="font-size:.9rem;">Pembangunan &amp; Pemeliharaan</span>
+                <span class="fw-700" style="color:#e65100;font-size:.9rem;">Rp 520 Jt</span>
+              </div>
+              <div class="progress"><div class="progress-bar" style="width:43%;background:#e65100;"></div></div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="fw-600" style="font-size:.9rem;">Penyelenggaraan Pemerintahan</span>
+                <span class="fw-700" style="color:#e65100;font-size:.9rem;">Rp 320 Jt</span>
+              </div>
+              <div class="progress"><div class="progress-bar" style="width:26%;background:#e65100;"></div></div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="fw-600" style="font-size:.9rem;">Pemberdayaan Masyarakat</span>
+                <span class="fw-700" style="color:#e65100;font-size:.9rem;">Rp 210 Jt</span>
+              </div>
+              <div class="progress"><div class="progress-bar" style="width:17%;background:#f9a825;"></div></div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="fw-600" style="font-size:.9rem;">Pembinaan Kemasyarakatan</span>
+                <span class="fw-700" style="color:#e65100;font-size:.9rem;">Rp 160 Jt</span>
+              </div>
+              <div class="progress"><div class="progress-bar" style="width:13%;background:#f9a825;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Kegiatan -->
+    <div class="card p-4 mt-4">
+      <h5 style="color:#1b5e20;font-weight:800;border-bottom:3px solid #f9a825;padding-bottom:.6rem;margin-bottom:1.2rem;">
+        <i class="bi bi-list-task me-2" style="color:#2e7d32;"></i>Rincian Kegiatan Prioritas
+      </h5>
+      <div class="row g-3" id="listKegiatan">
+        <div class="col-md-6">
+          <div class="d-flex gap-3 align-items-start p-3" style="background:#f5f7f0;border-radius:12px;">
+            <div style="width:44px;height:44px;min-width:44px;background:#e8f5e9;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+              <i class="bi bi-road" style="color:#2e7d32;font-size:1.2rem;"></i>
+            </div>
+            <div>
+              <div class="fw-700" style="color:#1b5e20;font-size:.9rem;">Perbaikan Jalan Desa</div>
+              <div style="font-size:.82rem;color:#666;">Hotmix jalan utama sepanjang 1,2 km</div>
+              <div class="fw-700" style="color:#2e7d32;font-size:.85rem;">Rp 180 Jt</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="d-flex gap-3 align-items-start p-3" style="background:#f5f7f0;border-radius:12px;">
+            <div style="width:44px;height:44px;min-width:44px;background:#e3f2fd;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+              <i class="bi bi-droplet-fill" style="color:#1565c0;font-size:1.2rem;"></i>
+            </div>
+            <div>
+              <div class="fw-700" style="color:#1b5e20;font-size:.9rem;">Jaringan Air Bersih</div>
+              <div style="font-size:.82rem;color:#666;">Instalasi pipa air bersih Dusun Krajan</div>
+              <div class="fw-700" style="color:#2e7d32;font-size:.85rem;">Rp 95 Jt</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="d-flex gap-3 align-items-start p-3" style="background:#f5f7f0;border-radius:12px;">
+            <div style="width:44px;height:44px;min-width:44px;background:#fff3e0;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+              <i class="bi bi-building" style="color:#e65100;font-size:1.2rem;"></i>
+            </div>
+            <div>
+              <div class="fw-700" style="color:#1b5e20;font-size:.9rem;">Renovasi Balai Desa</div>
+              <div style="font-size:.82rem;color:#666;">Perbaikan atap dan lantai balai desa</div>
+              <div class="fw-700" style="color:#2e7d32;font-size:.85rem;">Rp 75 Jt</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="d-flex gap-3 align-items-start p-3" style="background:#f5f7f0;border-radius:12px;">
+            <div style="width:44px;height:44px;min-width:44px;background:#e8f5e9;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+              <i class="bi bi-hospital" style="color:#2e7d32;font-size:1.2rem;"></i>
+            </div>
+            <div>
+              <div class="fw-700" style="color:#1b5e20;font-size:.9rem;">Pos Kesehatan Desa</div>
+              <div style="font-size:.82rem;color:#666;">Operasional Posyandu & PKD</div>
+              <div class="fw-700" style="color:#2e7d32;font-size:.85rem;">Rp 55 Jt</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="d-flex gap-3 align-items-start p-3" style="background:#f5f7f0;border-radius:12px;">
+            <div style="width:44px;height:44px;min-width:44px;background:#fce4ec;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+              <i class="bi bi-mortarboard" style="color:#c62828;font-size:1.2rem;"></i>
+            </div>
+            <div>
+              <div class="fw-700" style="color:#1b5e20;font-size:.9rem;">Pendidikan Anak Usia Dini</div>
+              <div style="font-size:.82rem;color:#666;">Operasional PAUD dan TPQ desa</div>
+              <div class="fw-700" style="color:#2e7d32;font-size:.85rem;">Rp 40 Jt</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="d-flex gap-3 align-items-start p-3" style="background:#f5f7f0;border-radius:12px;">
+            <div style="width:44px;height:44px;min-width:44px;background:#f3e5f5;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+              <i class="bi bi-wifi" style="color:#7b1fa2;font-size:1.2rem;"></i>
+            </div>
+            <div>
+              <div class="fw-700" style="color:#1b5e20;font-size:.9rem;">Internet Desa</div>
+              <div style="font-size:.82rem;color:#666;">WiFi gratis di titik publik desa</div>
+              <div class="fw-700" style="color:#2e7d32;font-size:.85rem;">Rp 25 Jt</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer-desa">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h6><i class="bi bi-house-heart me-2"></i>Desa Wonokromo</h6>
+        <p style="font-size:.9rem;line-height:1.7">Desa Wonokromo, Kecamatan Tikung,<br>Kabupaten Lamongan, Jawa Timur<br>Kode Pos: 62284</p>
+      </div>
+      <div class="col-md-4">
+        <h6><i class="bi bi-telephone me-2"></i>Kontak Kami</h6>
+        <ul class="list-unstyled" style="font-size:.9rem">
+          <li class="mb-1"><i class="bi bi-telephone-fill me-2 text-warning"></i>(0322) 123456</li>
+          <li class="mb-1"><i class="bi bi-envelope-fill me-2 text-warning"></i>desawonokromo@gmail.com</li>
+          <li class="mb-1"><i class="bi bi-clock-fill me-2 text-warning"></i>Senin - Jumat, 08.00 - 15.00</li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6><i class="bi bi-link-45deg me-2"></i>Tautan Cepat</h6>
+        <ul class="list-unstyled" style="font-size:.9rem">
+          <li class="mb-1"><a href="index.html#berita"><i class="bi bi-chevron-right me-1"></i>Berita Desa</a></li>
+          <li class="mb-1"><a href="profil.html"><i class="bi bi-chevron-right me-1"></i>Profil Desa</a></li>
+          <li class="mb-1"><a href="lembaga.html"><i class="bi bi-chevron-right me-1"></i>Lembaga Desa</a></li>
+          <li class="mb-1"><a href="masuk.html"><i class="bi bi-chevron-right me-1"></i>Pengajuan Surat</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom text-center">© 2026 Desa Wonokromo, Kecamatan Tikung, Kabupaten Lamongan. Hak cipta dilindungi.</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const dataAPB = {
+  2026: { pendapatan: 'Rp 1,24 M', belanja: 'Rp 1,21 M', sisa: 'Rp 30 Jt' },
+  2025: { pendapatan: 'Rp 1,18 M', belanja: 'Rp 1,15 M', sisa: 'Rp 28 Jt' },
+  2024: { pendapatan: 'Rp 1,10 M', belanja: 'Rp 1,08 M', sisa: 'Rp 22 Jt' }
+};
+function gantiTA(tahun, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const d = dataAPB[tahun];
+  document.getElementById('totalPendapatan').textContent = d.pendapatan;
+  document.getElementById('totalBelanja').textContent = d.belanja;
+  document.getElementById('sisaLebih').textContent = d.sisa;
+}
+</script>
+</body>
+</html>

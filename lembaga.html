@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Lembaga Desa - Desa Wonokromo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--hijau-tua:#1b5e20;--hijau:#2e7d32;--hijau-muda:#43a047;--emas:#f9a825;--emas-muda:#fdd835;--abu-terang:#f5f7f0;}
+    *{font-family:'Plus Jakarta Sans',sans-serif;}
+    body{background:var(--abu-terang);}
+    .navbar-desa{background:linear-gradient(135deg,#1b5e20 0%,#2e7d32 100%);box-shadow:0 2px 20px rgba(0,0,0,.25);padding:.75rem 0;}
+    .navbar-desa .navbar-brand{font-weight:800;font-size:1.1rem;color:#fff!important;display:flex;align-items:center;gap:.5rem;}
+    .navbar-desa .nav-link{color:rgba(255,255,255,.88)!important;font-weight:600;font-size:.92rem;padding:.5rem .8rem!important;border-radius:8px;transition:all .2s;}
+    .navbar-desa .nav-link:hover,.navbar-desa .nav-link.active{color:#fff!important;background:rgba(255,255,255,.15);}
+    .navbar-desa .dropdown-menu{border:none;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.15);}
+    .navbar-desa .dropdown-item{font-weight:600;font-size:.9rem;}
+    .navbar-desa .dropdown-item:hover{background:#f5f7f0;color:#1b5e20;}
+    .btn-masuk-nav{background:#f9a825!important;color:#1b5e20!important;font-weight:700!important;border-radius:20px!important;padding:.35rem 1.1rem!important;border:none;}
+    .navbar-toggler{border-color:rgba(255,255,255,.4);}
+    .navbar-toggler-icon{filter:invert(1);}
+    .card{border:none;border-radius:14px;box-shadow:0 2px 15px rgba(0,0,0,.07);}
+    .card-hover{transition:transform .25s,box-shadow .25s;}
+    .card-hover:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.12);}
+    .fw-600{font-weight:600!important;} .fw-700{font-weight:700!important;} .fw-800{font-weight:800!important;}
+    .footer-desa{background:linear-gradient(135deg,#1b5e20,#0d3b11);color:rgba(255,255,255,.85);padding:2.5rem 0 1rem;margin-top:3rem;}
+    .footer-desa h6{color:#f9a825;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.8rem;}
+    .footer-desa a{color:rgba(255,255,255,.7);text-decoration:none;font-size:.9rem;}
+    .footer-desa a:hover{color:#f9a825;}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:1.5rem;padding-top:1rem;font-size:.82rem;color:rgba(255,255,255,.5);}
+    .lembaga-tab{cursor:pointer;border:2px solid #e8f5e9;border-radius:12px;padding:.6rem 1.2rem;font-weight:700;color:#2e7d32;transition:all .2s;text-decoration:none;display:inline-block;}
+    .lembaga-tab:hover,.lembaga-tab.active{background:#2e7d32;color:#fff;border-color:#2e7d32;}
+    .foto-anggota{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #a5d6a7;}
+    .foto-ketua{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #2e7d32;}
+    .foto-placeholder{background:#e8f5e9;display:flex;align-items:center;justify-content:center;}
+    .badge-jabatan{background:#2e7d32;color:#fff;font-size:.72rem;padding:.3rem .8rem;border-radius:20px;display:inline-block;}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-desa sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <div style="width:42px;height:42px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+        <i class="bi bi-house-heart-fill" style="font-size:1.2rem;color:#fdd835"></i>
+      </div>
+      <div>
+        <div style="font-size:.75rem;font-weight:500;opacity:.8;line-height:1">Desa Wonokromo</div>
+        <div style="font-size:.85rem;line-height:1.2">Kec. Tikung, Kab. Lamongan</div>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house me-1"></i>Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#berita"><i class="bi bi-newspaper me-1"></i>Berita</a></li>
+        <li class="nav-item"><a class="nav-link" href="profil.html"><i class="bi bi-info-circle me-1"></i>Profil Desa</a></li>
+        <li class="nav-item"><a class="nav-link" href="perangkat.html"><i class="bi bi-people me-1"></i>Perangkat</a></li>
+        <li class="nav-item"><a class="nav-link" href="apbdesa.html"><i class="bi bi-bar-chart-line me-1"></i>APBDesa</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link active dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-diagram-3 me-1"></i>Lembaga</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="lembaga.html?lembaga=BPD"><i class="bi bi-building me-2 text-success"></i>BPD</a></li>
+            <li><a class="dropdown-item" href="lembaga.html?lembaga=LPM"><i class="bi bi-people-fill me-2 text-success"></i>LPM</a></li>
+            <li><a class="dropdown-item" href="lembaga.html?lembaga=BUMDES"><i class="bi bi-shop me-2 text-success"></i>BUMDes</a></li>
+            <li><a class="dropdown-item" href="lembaga.html?lembaga=PKK"><i class="bi bi-heart me-2 text-success"></i>PKK</a></li>
+            <li><a class="dropdown-item" href="lembaga.html?lembaga=KT"><i class="bi bi-stars me-2 text-success"></i>Karang Taruna</a></li>
+          </ul>
+        </li>
+      </ul>
+      <a href="masuk.html" class="btn btn-masuk-nav ms-2"><i class="bi bi-box-arrow-in-right me-1"></i>Masuk</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<div style="background:linear-gradient(135deg,#1b5e20,#2e7d32);padding:3rem 0 2rem;position:relative;overflow:hidden;">
+  <div class="container">
+    <h1 style="color:#fff;font-weight:800;font-size:2rem;"><i class="bi bi-diagram-3-fill me-2" style="color:#fdd835;"></i>Lembaga Desa Wonokromo</h1>
+    <p style="color:rgba(255,255,255,.75);">Organisasi kemasyarakatan dan kelembagaan Desa Wonokromo</p>
+  </div>
+  <div style="position:absolute;bottom:-1px;left:0;right:0;">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#f5f7f0"/>
+    </svg>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container py-4">
+  <!-- Tab Lembaga -->
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    <a href="lembaga.html?lembaga=BPD" class="lembaga-tab" id="tab-BPD"><i class="bi bi-building me-1"></i>BPD</a>
+    <a href="lembaga.html?lembaga=LPM" class="lembaga-tab" id="tab-LPM"><i class="bi bi-people-fill me-1"></i>LPM</a>
+    <a href="lembaga.html?lembaga=BUMDES" class="lembaga-tab" id="tab-BUMDES"><i class="bi bi-shop me-1"></i>BUMDes</a>
+    <a href="lembaga.html?lembaga=PKK" class="lembaga-tab" id="tab-PKK"><i class="bi bi-heart me-1"></i>PKK</a>
+    <a href="lembaga.html?lembaga=KT" class="lembaga-tab" id="tab-KT"><i class="bi bi-stars me-1"></i>Karang Taruna</a>
+  </div>
+
+  <!-- Konten Lembaga -->
+  <div id="isiLembaga"></div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer-desa">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h6><i class="bi bi-house-heart me-2"></i>Desa Wonokromo</h6>
+        <p style="font-size:.9rem;line-height:1.7">Desa Wonokromo, Kecamatan Tikung,<br>Kabupaten Lamongan, Jawa Timur<br>Kode Pos: 62284</p>
+      </div>
+      <div class="col-md-4">
+        <h6><i class="bi bi-telephone me-2"></i>Kontak Kami</h6>
+        <ul class="list-unstyled" style="font-size:.9rem">
+          <li class="mb-1"><i class="bi bi-telephone-fill me-2 text-warning"></i>(0322) 123456</li>
+          <li class="mb-1"><i class="bi bi-envelope-fill me-2 text-warning"></i>desawonokromo@gmail.com</li>
+          <li class="mb-1"><i class="bi bi-clock-fill me-2 text-warning"></i>Senin - Jumat, 08.00 - 15.00</li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6><i class="bi bi-link-45deg me-2"></i>Tautan Cepat</h6>
+        <ul class="list-unstyled" style="font-size:.9rem">
+          <li class="mb-1"><a href="index.html#berita"><i class="bi bi-chevron-right me-1"></i>Berita Desa</a></li>
+          <li class="mb-1"><a href="profil.html"><i class="bi bi-chevron-right me-1"></i>Profil Desa</a></li>
+          <li class="mb-1"><a href="lembaga.html"><i class="bi bi-chevron-right me-1"></i>Lembaga Desa</a></li>
+          <li class="mb-1"><a href="masuk.html"><i class="bi bi-chevron-right me-1"></i>Pengajuan Surat</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom text-center">© 2026 Desa Wonokromo, Kecamatan Tikung, Kabupaten Lamongan. Hak cipta dilindungi.</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const dataLembaga = {
+  BPD: {
+    nama: 'Badan Permusyawaratan Desa (BPD)',
+    ikon: 'bi-building',
+    deskripsi: 'BPD merupakan lembaga yang melaksanakan fungsi pemerintahan yang anggotanya merupakan wakil dari penduduk desa berdasarkan keterwakilan wilayah. BPD bertugas membahas dan menyepakati rancangan peraturan desa bersama kepala desa, menampung dan menyalurkan aspirasi masyarakat, serta melakukan pengawasan kinerja kepala desa.',
+    anggota: [
+      { nama: 'H. Mursyid, S.Ag', jabatan: 'Ketua BPD', ketua: true },
+      { nama: 'Suyitno, S.Pd', jabatan: 'Wakil Ketua' },
+      { nama: 'Rini Astuti', jabatan: 'Sekretaris' },
+      { nama: 'Paino', jabatan: 'Anggota' },
+      { nama: 'Sunaryo', jabatan: 'Anggota' },
+      { nama: 'Mujiati', jabatan: 'Anggota' },
+    ]
+  },
+  LPM: {
+    nama: 'Lembaga Pemberdayaan Masyarakat (LPM)',
+    ikon: 'bi-people-fill',
+    deskripsi: 'LPM adalah lembaga yang dibentuk oleh masyarakat desa sesuai dengan kebutuhan dan merupakan mitra pemerintah desa dalam memberdayakan masyarakat. LPM berperan dalam menyusun rencana pembangunan secara partisipatif, menggerakkan swadaya gotong royong masyarakat, serta memantau dan mengevaluasi pembangunan desa.',
+    anggota: [
+      { nama: 'Suparno, S.Sos', jabatan: 'Ketua LPM', ketua: true },
+      { nama: 'Edi Kurniawan', jabatan: 'Wakil Ketua' },
+      { nama: 'Sumiati, A.Md', jabatan: 'Sekretaris' },
+      { nama: 'Supardi', jabatan: 'Bid. Pembangunan' },
+      { nama: 'Lastri', jabatan: 'Bid. Pemberdayaan' },
+      { nama: 'Jumali', jabatan: 'Bid. Sosial' },
+    ]
+  },
+  BUMDES: {
+    nama: 'Badan Usaha Milik Desa (BUMDes)',
+    ikon: 'bi-shop',
+    deskripsi: 'BUMDes adalah badan usaha yang seluruh atau sebagian besar modalnya dimiliki oleh desa melalui penyertaan secara langsung yang berasal dari kekayaan desa. BUMDes Wonokromo bergerak di bidang usaha perdagangan, simpan pinjam, dan pengelolaan aset desa untuk meningkatkan pendapatan asli desa.',
+    anggota: [
+      { nama: 'Heru Santoso, S.E', jabatan: 'Direktur BUMDes', ketua: true },
+      { nama: 'Rina Wulandari', jabatan: 'Wakil Direktur' },
+      { nama: 'Agung Prasetyo', jabatan: 'Manajer Keuangan' },
+      { nama: 'Devi Safitri', jabatan: 'Manajer Usaha' },
+      { nama: 'Tohari', jabatan: 'Pengawas' },
+      { nama: 'Suratno', jabatan: 'Pengawas' },
+    ]
+  },
+  PKK: {
+    nama: 'Pemberdayaan Kesejahteraan Keluarga (PKK)',
+    ikon: 'bi-heart',
+    deskripsi: 'PKK adalah gerakan nasional dalam pembangunan masyarakat yang tumbuh dari bawah, dikelola, dan untuk kepentingan masyarakat menuju terwujudnya keluarga yang beriman, bertaqwa, sehat, sejahtera, maju, dan mandiri. PKK Desa Wonokromo aktif dalam kegiatan Pokja I–IV yang mencakup pendidikan, pangan, sandang, kesehatan, dan pemberdayaan perempuan.',
+    anggota: [
+      { nama: 'Ny. Siti Aminah', jabatan: 'Ketua PKK', ketua: true },
+      { nama: 'Ny. Dwi Rahayu', jabatan: 'Wakil Ketua' },
+      { nama: 'Ny. Sri Wahyuni', jabatan: 'Sekretaris' },
+      { nama: 'Ny. Mardiyah', jabatan: 'Ketua Pokja I' },
+      { nama: 'Ny. Suparmi', jabatan: 'Ketua Pokja II' },
+      { nama: 'Ny. Nurhayati', jabatan: 'Ketua Pokja III' },
+      { nama: 'Ny. Fatimah', jabatan: 'Ketua Pokja IV' },
+    ]
+  },
+  KT: {
+    nama: 'Karang Taruna',
+    ikon: 'bi-stars',
+    deskripsi: 'Karang Taruna adalah organisasi sosial kemasyarakatan sebagai wadah dan sarana pengembangan setiap anggota masyarakat yang tumbuh dan berkembang atas dasar kesadaran dan tanggung jawab sosial. Karang Taruna Desa Wonokromo aktif dalam kegiatan sosial, olahraga, seni budaya, dan pemberdayaan pemuda desa.',
+    anggota: [
+      { nama: 'Fandi Akbar, S.Pd', jabatan: 'Ketua', ketua: true },
+      { nama: 'Rizky Pratama', jabatan: 'Wakil Ketua' },
+      { nama: 'Nanda Safitri', jabatan: 'Sekretaris' },
+      { nama: 'Andi Firmansyah', jabatan: 'Bid. Sosial' },
+      { nama: 'Dina Maharani', jabatan: 'Bid. Olahraga' },
+      { nama: 'Yoga Prasetyo', jabatan: 'Bid. Seni Budaya' },
+    ]
+  }
+};
+
+function renderAnggotaCard(a) {
+  if (a.ketua) {
+    return `
+      <div class="row justify-content-center mb-4">
+        <div class="col-sm-8 col-md-5 col-lg-4">
+          <div class="card text-center p-4" style="border:3px solid #f9a825;background:linear-gradient(135deg,#f9fff9,#e8f5e9);">
+            <div class="foto-ketua foto-placeholder mx-auto d-block mb-3" style="width:110px;height:110px;">
+              <i class="bi bi-person-fill" style="font-size:3rem;color:#81c784;"></i>
+            </div>
+            <div class="badge-jabatan mb-2" style="background:#f9a825;color:#1b5e20;">${a.jabatan}</div>
+            <h5 style="color:#1b5e20;font-weight:800;margin:.3rem 0 0;">${a.nama}</h5>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+  return '';
+}
+
+function renderAnggota(list) {
+  const others = list.filter(a => !a.ketua);
+  return others.map(a => `
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="card card-hover text-center p-3 h-100">
+        <div class="foto-anggota foto-placeholder mx-auto d-block mb-2" style="width:80px;height:80px;">
+          <i class="bi bi-person-fill" style="font-size:2rem;color:#81c784;"></i>
+        </div>
+        <div class="badge-jabatan mb-1">${a.jabatan}</div>
+        <div style="font-weight:700;font-size:.88rem;color:#1b5e20;margin-top:.3rem;">${a.nama}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function tampilkanLembaga(kode) {
+  const l = dataLembaga[kode] || dataLembaga['BPD'];
+  const ketua = l.anggota.find(a => a.ketua);
+  
+  document.getElementById('isiLembaga').innerHTML = `
+    <div class="card mb-4" style="border-left:5px solid #f9a825!important;background:linear-gradient(135deg,#fffef5,#fff8e1);">
+      <div class="card-body p-4">
+        <h5 style="color:#1b5e20;font-weight:800;margin-bottom:.8rem;">
+          <i class="bi bi-clipboard-check-fill me-2" style="color:#f9a825;"></i>Tugas - ${l.nama}
+        </h5>
+        <p style="color:#333;font-size:.95rem;line-height:1.85;margin:0;">${l.deskripsi}</p>
+      </div>
+    </div>
+
+    ${ketua ? renderAnggotaCard(ketua) : ''}
+
+    <div class="card p-4">
+      <h4 style="color:#1b5e20;font-weight:800;border-bottom:3px solid #f9a825;padding-bottom:.7rem;margin-bottom:1.5rem;">
+        <i class="bi bi-diagram-3 me-2" style="color:#2e7d32;"></i>Struktur ${l.nama}
+      </h4>
+      <div class="row g-3">
+        ${renderAnggota(l.anggota)}
+      </div>
+    </div>
+  `;
+
+  // set active tab
+  document.querySelectorAll('.lembaga-tab').forEach(t => t.classList.remove('active'));
+  const tab = document.getElementById('tab-' + kode);
+  if (tab) tab.classList.add('active');
+}
+
+// Init: baca dari URL param
+const params = new URLSearchParams(window.location.search);
+const kode = (params.get('lembaga') || 'BPD').toUpperCase();
+tampilkanLembaga(kode);
+</script>
+</body>
+</html>
